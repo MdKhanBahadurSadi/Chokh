@@ -11,8 +11,8 @@ class SettingsState extends ChangeNotifier {
   SettingsState(this._prefs);
 
   Future<void> load() async {
-    confidenceThreshold = _prefs.getConfidenceThreshold();
-    useFrontCamera = _prefs.getUseFrontCamera();
+    confidenceThreshold = await _prefs.getConfidenceThreshold();
+    useFrontCamera = await _prefs.getUseFrontCamera();
     notifyListeners();
   }
 

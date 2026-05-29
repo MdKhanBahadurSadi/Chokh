@@ -31,6 +31,8 @@ void main() async {
   runApp(
     MultiProvider(
       providers: [
+        Provider<DetectorRepository>.value(value: repo),
+        Provider<PermissionService>.value(value: permSvc),
         ChangeNotifierProvider(create: (_) => AppState()),
         ChangeNotifierProvider(create: (_) => SettingsState(prefsSvc)..load()),
         ChangeNotifierProvider(create: (_) => DetectionState()),

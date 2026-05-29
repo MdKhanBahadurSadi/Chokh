@@ -59,7 +59,7 @@ class _CameraScreenState extends State<CameraScreen> {
               builder: (ctx, state, _) => CustomPaint(
                 painter: BBoxPainter(
                   detections: state.results,
-                  previewSize: widget.cameraService.controller!.value.previewSize,
+                  previewSize: widget.cameraService.controller?.value.previewSize ?? Size.zero,
                 ),
               ),
             ),

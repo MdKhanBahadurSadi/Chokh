@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
+import '../models/detection_result.dart';
 
 class DetectionState extends ChangeNotifier {
-  List results = [];
+  List<DetectionResult> results = [];
   double fps = 0.0;
 
   int _frameCount = 0;
   DateTime _fpsTimer = DateTime.now();
 
-  void update(List newResults) {
+  void update(List<DetectionResult> newResults) {
     results = newResults;
     _frameCount++;
 

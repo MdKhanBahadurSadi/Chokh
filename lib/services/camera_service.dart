@@ -5,6 +5,10 @@ class CameraService {
   bool _isProcessing = false;
 
   Future<void> initialize(List<CameraDescription> cameras, {bool useFront = false}) async {
+    if (cameras.isEmpty) {
+      throw Exception('No cameras found');
+    }
+
     final lensDirection = useFront ? CameraLensDirection.front : CameraLensDirection.back;
     
     final camera = cameras.firstWhere(
@@ -22,13 +26,15 @@ class CameraService {
     await controller!.initialize();
   }
 
-  void startStream(void Function(CameraImage) onFrame) {
-    controller?.startImageStream((image) {
+  void startStream(Function(CameraImage) onFrame) {
+    controller?.startImageStream((image) async {
       if (_isProcessing) return;
       _isProcessing = true;
       
       try {
-        onFrame(image);
+        await onFrame(image);
+      } catch (e) {
+        print('Error processing frame: $e');
       } finally {
         _isProcessing = false;
       }
